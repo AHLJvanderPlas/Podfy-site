@@ -241,6 +241,14 @@ Per `instructions/Podfy-site-overhaul.claude.md` brief:
 
 ---
 
+## Changes (2026-12-06) - site icons
+
+- Every page links the same icon block: `/favicon.ico` (16/32/48 px, at the root; Google needs a multiple of 48),
+  `assets/podfy-favicon.svg`, `assets/favicon-192x192.png`, `assets/apple-touch-icon.png`. Generated pages get it
+  from `ICONS` in `scripts/qr-pages/build.py`; hand pages and `functions/_shared/insights-ssr.js` carry the same lines.
+  New pages must include it: `tests/icons.test.mjs` fails otherwise (partials excluded). The PNGs come from
+  `assets/app-icon-1024.png` (tile, readable on dark backgrounds); the SVG is a black glyph.
+
 ## Changes (2026-11-16) - Wave D hardening: wording, webhook guide, API reference, accessibility
 
 - **Wording (4 locales, hand pages + `scripts/qr-pages`):** "7-year archive" only as Enterprise default or retention add-on (Advanced, Pro);
