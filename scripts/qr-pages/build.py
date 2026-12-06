@@ -14,6 +14,14 @@ import html, importlib.util, json, os, re
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 LANGS = ["en", "nl", "de", "fr"]
+# Site icons: same block on every page (hand pages too, guarded by tests/icons.test.mjs). Google needs a
+# favicon that is a multiple of 48 px square; /favicon.ico (16/32/48) is also its fallback.
+ICONS = (
+    '  <link rel="icon" href="/favicon.ico" sizes="48x48" />\n'
+    '  <link rel="icon" type="image/svg+xml" href="/assets/podfy-favicon.svg" />\n'
+    '  <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192x192.png" />\n'
+    '  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />\n'
+)
 CSSV = re.search(r"styles\.site\.css\?v=([\w-]+)", open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "index.html")).read()).group(1)  # follow the site-wide version
 SITE = "https://podfy.net"
 SECTION = "/solutions/qr-issue-reporting/"
@@ -90,7 +98,7 @@ def head(lang, title, desc, path, crumbs, faq, service_desc, name, ui):
   <meta name="twitter:title" content="{t}" />
   <meta name="twitter:description" content="{d}" />
   <meta name="twitter:image" content="{SITE}/assets/og-image.jpg" />
-{alternates(path)}  <link rel="stylesheet" href="/assets/styles.site.css?v={CSSV}" />
+{alternates(path)}{ICONS}  <link rel="stylesheet" href="/assets/styles.site.css?v={CSSV}" />
   <script src="/assets/theme.js" defer></script>
 ''' + "".join(f'  <script type="application/ld+json">\n  {json.dumps(x, ensure_ascii=False)}\n  </script>\n' for x in ld) + "</head>\n"
 
@@ -484,7 +492,7 @@ def build_landing(lang):
   <meta name="twitter:title" content="{t}" />
   <meta name="twitter:description" content="{d}" />
   <meta name="twitter:image" content="{SITE}/assets/og-image.jpg" />
-{alts}  <link rel="stylesheet" href="/assets/styles.site.css?v={CSSV}" />
+{alts}{ICONS}  <link rel="stylesheet" href="/assets/styles.site.css?v={CSSV}" />
   <script src="/assets/theme.js" defer></script>
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
   <script type="application/ld+json">
@@ -666,7 +674,7 @@ def page_shell(lang, path, title, desc, ld, body, script=None, turnstile=False, 
   <meta name="twitter:title" content="{t}" />
   <meta name="twitter:description" content="{d}" />
   <meta name="twitter:image" content="{SITE}/assets/og-image.jpg" />
-{alts}  <link rel="stylesheet" href="/assets/styles.site.css?v={CSSV}" />
+{alts}{ICONS}  <link rel="stylesheet" href="/assets/styles.site.css?v={CSSV}" />
   <script src="/assets/theme.js" defer></script>
 {ts}{extra_head}{lds}</head>
 <body class="v2">

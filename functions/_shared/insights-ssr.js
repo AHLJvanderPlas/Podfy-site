@@ -106,7 +106,10 @@ export async function htmlResponse(env, url, body, opts) {
   <meta name="color-scheme" content="light dark" />
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F5F2EA" />
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#12100D" />
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
   <link rel="icon" type="image/svg+xml" href="/assets/podfy-favicon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192x192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
   ${opts.extraHead || ""}
   <link rel="stylesheet" href="/assets/styles.site.css?v=v3-r16" />
   <script src="/assets/theme.js" defer></script>
