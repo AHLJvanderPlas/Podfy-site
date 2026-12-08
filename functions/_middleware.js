@@ -1,3 +1,4 @@
+import { localizeFooter, pageLang } from "./_shared/maker-credit.js";
 // Same policy as /* in _headers (static pages); applied here to HTML rendered by Functions (they never get _headers).
 // tests/csp-headers.test.mjs keeps the two strings identical.
 const PAGE_CSP = "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://podfy.app https://challenges.cloudflare.com; frame-src 'self' https://challenges.cloudflare.com; form-action 'self'; base-uri 'none'; frame-ancestors 'none'; object-src 'none'; report-uri /csp-report";
@@ -78,7 +79,7 @@ export async function onRequest(context) {
   // 4) Inject header/footer placeholders
   // ============================================================
   let transformed = html.replace("[[PODFY_HEADER]]", headerHtml);
-  transformed = transformed.replace("[[PODFY_FOOTER]]", footerHtml);
+  transformed = transformed.replace("[[PODFY_FOOTER]]", localizeFooter(footerHtml, pageLang(html)));
 
   // ============================================================
   // 5) Return updated HTML with original headers + status

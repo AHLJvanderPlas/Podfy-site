@@ -1,3 +1,4 @@
+import { localizeFooter } from "./maker-credit.js";
 // Shared helpers for every SSR page under /insights/* (article, repository
 // item, and the three section-list pages). Not a route itself — no
 // onRequest* export, so Pages routing never matches this file directly.
@@ -111,7 +112,7 @@ export async function htmlResponse(env, url, body, opts) {
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192x192.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
   ${opts.extraHead || ""}
-  <link rel="stylesheet" href="/assets/styles.site.css?v=v3-r16" />
+  <link rel="stylesheet" href="/assets/styles.site.css?v=v3-r17" />
   <script src="/assets/theme.js" defer></script>
   ${(opts.jsonLd || []).map(o => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join("\n  ")}
 <link rel="stylesheet" href="/assets/inline-styles.css?v=acdafaad0d8e">
@@ -120,7 +121,7 @@ export async function htmlResponse(env, url, body, opts) {
 <body>
   ${headerHtml}
   ${body}
-  ${footerHtml}
+  ${localizeFooter(footerHtml, opts.lang || "en")}
 </body>
 </html>`;
   return new Response(html, {
