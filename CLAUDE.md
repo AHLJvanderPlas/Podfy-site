@@ -241,6 +241,14 @@ Per `instructions/Podfy-site-overhaul.claude.md` brief:
 
 ---
 
+## Changes (2026-12-08) - maker credit in the footer
+
+- `partials/footer.html` copyright line ends with one plain link `A LakeStudio design` to https://lake-project.com (no rel,
+  no target, no structured data). The server swaps in the page language (`functions/_shared/maker-credit.js`: en/nl/de/fr,
+  from `<html lang>`), applied in `_middleware.js` and `insights-ssr.js`, so crawlers see the right text. Style:
+  `.site-footer-credit` (0.7rem, muted, opacity 0.45, no underline; full and underlined on hover/focus). CSS `v3-r17`.
+  Guard: `tests/maker-credit.test.mjs` (site tests 74).
+
 ## Changes (2026-12-06) - site icons
 
 - Every page links the same icon block: `/favicon.ico` (16/32/48 px, at the root; Google needs a multiple of 48),
